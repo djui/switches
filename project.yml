@@ -29,6 +29,8 @@ targets:
       - path: Switches/Resources/Themes
         type: folder
         buildPhase: resources
+      - path: CREDITS.md
+        buildPhase: resources
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.djui.Switches
