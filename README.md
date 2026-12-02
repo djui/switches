@@ -55,6 +55,8 @@ Switches starts listening as soon as the permission is granted.
 
 ## Themes
 
+Sound sources and licenses are listed in [CREDITS.md](CREDITS.md).
+
 Raw packs live in `Sounds/` and are converted **once** into the runtime format the app
 bundles from `Switches/Resources/Themes/`:
 
