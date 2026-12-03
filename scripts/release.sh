@@ -3,6 +3,9 @@
 #
 #   scripts/release.sh [patch|minor|major] ["release notes summary"]
 #
+# With NOTARY_PROFILE set (a notarytool keychain profile), the released app is exported
+# with Developer ID, notarized and stapled.
+#
 # The first release (no v* tag yet) ships the version already in project.yml (0.1.0).
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -38,8 +41,10 @@ git rev-parse "$tag" >/dev/null 2>&1 && { echo "Tag $tag already exists" >&2; ex
 sed -i '' -E "s/^( *MARKETING_VERSION: *)\"?[0-9.]+\"?/\1\"$version\"/" project.yml
 sed -i '' -E "s/^( *CURRENT_PROJECT_VERSION: *)[0-9]+/\1$build/" project.yml
 
-echo "Building $tag…" >&2
-scripts/build_release.sh
+build_args=()
+[[ -n "${NOTARY_PROFILE:-}" ]] && build_args=(--notarize)
+echo "Building $tag${NOTARY_PROFILE:+ (notarized)}…" >&2
+scripts/build_release.sh "${build_args[@]+"${build_args[@]}"}"
 
 git add -A
 git commit -m "Release $tag${SUMMARY:+: $SUMMARY}" || true

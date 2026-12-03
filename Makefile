@@ -7,7 +7,7 @@ help:
 	@echo "make test            Run SwitchesCore unit tests"
 	@echo "make build           Release build -> build/Switches.app"
 	@echo "make install         Build, install to /Applications and restart"
-	@echo "make release [PART=patch|minor|major] [NOTES='...']"
+	@echo "make release [PART=patch|minor|major] [NOTES='...'] [NOTARY_PROFILE=...]"
 
 convert-sounds:
 	swift scripts/convert_sounds.swift

@@ -50,12 +50,14 @@ SOFTWARE.
 
 ### Cardboard and Milky Yellow
 
-These are community sound packs in the Mechvibes per-key WAV format
-(`{mechvibesID}-down.wav` / `{mechvibesID}-up.wav`).
+These recordings come from [Klack](https://tryklack.com), a macOS app that plays
+per-key mechanical keyboard sounds. They use its per-key layout
+(`{keyID}-down.wav` / `{keyID}-up.wav`, numbered by libuiohook key codes).
 
-<!-- TODO: add the author, source URL and license for each pack. -->
+| Theme | Switch | Source |
+| --- | --- | --- |
+| Cardboard | Flurples Cardboard | [Klack](https://tryklack.com) |
+| Milky Yellow | Gateron Milky Yellow | [Klack](https://tryklack.com) |
 
-| Theme | Author | Source | License |
-| --- | --- | --- | --- |
-| Cardboard | _unknown_ | _unknown_ | _unknown_ |
-| Milky Yellow | _unknown_ | _unknown_ | _unknown_ |
+All rights to these recordings belong to their owners. They are not covered by this
+project's license.
